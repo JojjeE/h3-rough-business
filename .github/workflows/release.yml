@@ -2,6 +2,7 @@ name: Release
 
 permissions:
     contents: write
+    issues: write
 
 on:
     push:
@@ -53,15 +54,22 @@ jobs:
               with:
                   node-version: 24
 
-            - name: Cache Oxipng
-              uses: actions/cache@v6
-              with:
-                  path: ~/.cargo/
-                  key: ${{ runner.os }}-cargo
-
             - name: Install Oxipng
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              shell: bash
               run: |
-                  which oxipng || cargo install oxipng
+                  set -euo pipefail
+
+                  url=$(curl -fsSL https://api.github.com/repos/oxipng/oxipng/releases/latest -H "Authorization: Bearer ${GH_TOKEN}" \
+                    | jq -r '.assets[] | select(.name | test("^oxipng-[0-9].*-x86_64-unknown-linux-gnu\\.tar\\.gz$")) | .browser_download_url' \
+                    | head -n 1)
+
+                  curl -fsSL "$url" -o /tmp/oxipng.tar.gz
+                  tar -xzf /tmp/oxipng.tar.gz --strip-components=1 -C /tmp
+
+                  sudo install /tmp/oxipng /usr/local/bin/oxipng
+                  oxipng --version
 
             - name: Install dependencies
               run: npm install @biomejs/biome@2.5.14 conventional-changelog-conventionalcommits@^6.1.0 semantic-release-export-data@^1.0.1
@@ -212,24 +220,42 @@ jobs:
                   exclude_types: other,docs,chore,build,ci,amend,refactor
 
             - name: Optimize PNGs
-              run: |
-                  oxipng -o 5 -r .
-
-            - name: Package mod
               if: ${{ steps.newVersion.outputs.new-release-version }}
               run: |
-                  7z a -r mod.framework.${{ vars.USE_7Z == 'true' && '7z' || 'zip' }} * -xr@.modignore "-x!.modignore" "-x!.git" "-x!.github" "-x!.gitattributes" "-x!.gitignore"
+                  oxipng -o 5 --ng -r . || true
+
+            - name: Package mod
+              id: package
+              if: ${{ steps.newVersion.outputs.new-release-version }}
+              shell: bash
+              run: |
+                  set -euo pipefail
+
+                  archive_files=( * )
+                  7z a -r -tzip mod.framework.zip "${archive_files[@]}" \
+                      -xr@.modignore "-x!.modignore" "-x!.git" "-x!.github" \
+                      "-x!.gitattributes" "-x!.gitignore"
+
+                  if [ "$(stat -c %s mod.framework.zip)" -gt $((30 * 1024 * 1024)) ]; then
+                      rm mod.framework.zip
+                      7z a -r -t7z mod.framework.7z "${archive_files[@]}" \
+                          -xr@.modignore "-x!.modignore" "-x!.git" "-x!.github" \
+                          "-x!.gitattributes" "-x!.gitignore"
+                      echo "extension=7z" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "extension=zip" >> "$GITHUB_OUTPUT"
+                  fi
 
             - name: Release
               if: ${{ steps.newVersion.outputs.new-release-version }}
               uses: softprops/action-gh-release@v1
               with:
                   name: ${{ steps.newVersion.outputs.new-release-version }}
-                  body: "[Install](https://hitman-resources.netlify.app/smf-install-link/${{ format('https://github.com/{0}/releases/download/{1}/mod.framework.{2}', github.repository, steps.newVersion.outputs.new-release-version, vars.USE_7Z == 'true' && '7z' || 'zip') }}) | [Download](${{ format('https://github.com/{0}/releases/download/{1}/mod.framework.{2}', github.repository, steps.newVersion.outputs.new-release-version, vars.USE_7Z == 'true' && '7z' || 'zip') }})\n\n${{ steps.changelog.outputs.changes }}"
+                  body: "[Install](https://hitman-resources.netlify.app/smf-install-link/${{ format('https://github.com/{0}/releases/download/{1}/mod.framework.{2}', github.repository, steps.newVersion.outputs.new-release-version, steps.package.outputs.extension) }}) | [Download](${{ format('https://github.com/{0}/releases/download/{1}/mod.framework.{2}', github.repository, steps.newVersion.outputs.new-release-version, steps.package.outputs.extension) }})\n\n${{ steps.changelog.outputs.changes }}"
                   tag_name: ${{ steps.newVersion.outputs.new-release-version }}
                   repository: ${{ github.repository }}
                   files: |
-                      mod.framework.${{ vars.USE_7Z == 'true' && '7z' || 'zip' }}
+                      mod.framework.${{ steps.package.outputs.extension }}
 
             - name: Upload to Nexus
               env:
@@ -237,11 +263,11 @@ jobs:
                   NEXUS_MOD_ID: ${{ vars.NEXUS_MOD_ID }}
                   NEXUS_FILE_ID: ${{ vars.NEXUS_FILE_ID }}
               if: ${{ steps.newVersion.outputs.new-release-version && env.NEXUS_API_KEY != '' && env.NEXUS_MOD_ID != '' && env.NEXUS_FILE_ID != '' }}
-              uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2
+              uses: Nexus-Mods/upload-action@63b8e77630af2d367f4c5bb27a5f5f926485d427
               with:
                   api_key: ${{ secrets.NEXUS_API_KEY }}
                   file_id: ${{ vars.NEXUS_FILE_ID }}
-                  filename: mod.framework.${{ vars.USE_7Z == 'true' && '7z' || 'zip' }}
+                  filename: mod.framework.${{ steps.package.outputs.extension }}
                   version: ${{ steps.newVersion.outputs.new-release-version }}
                   display_name: ${{ steps.modName.outputs.prop }}
                   description: "Install with the Simple Mod Framework."
@@ -250,3 +276,4 @@ jobs:
                   changelog: ${{ steps.changelog.outputs.changes }}
                   archive_existing_version: ${{ vars.NEXUS_ARCHIVE_EXISTING_VERSION || false }}
                   show_requirements_pop_up: ${{ vars.NEXUS_SHOW_REQUIREMENTS_POPUP || false }}
+                  allow_mod_manager_download: false
