@@ -31,7 +31,11 @@
 			"properties": {
 				"m_aCharacters": {
 					"type": "TArray<SEntityTemplateReference>",
-					"value": ["feed350a06719207", "feed2c337270ef40", "feed19311c8d58d7"],
+					"value": [
+						"feed350a06719207",
+						"feed2c337270ef40",
+						"feed19311c8d58d7"
+					],
 					"postInit": true
 				}
 			}
@@ -74,7 +78,13 @@
 			"factory": "[modules:/zoutfitvariation.class].pc_entitytype",
 			"blueprint": "[modules:/zoutfitvariation.class].pc_entityblueprint",
 			"properties": {
-				"m_Outfit": { "type": "ZRuntimeResourceID", "value": { "resource": "0087CB3C6E549E70", "type": "weak" } }
+				"m_Outfit": {
+					"type": "ZRuntimeResourceID",
+					"value": {
+						"resource": "0087CB3C6E549E70",
+						"type": "weak"
+					}
+				}
 			}
 		}
 	},

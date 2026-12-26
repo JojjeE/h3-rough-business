@@ -7,7 +7,13 @@
 		{
 			"PatchEntity": [
 				"41107d5069b7081d",
-				{ "RemoveEventConnection": ["Lerp", "ConstantVector1D_04_Value", "feed07da16ca1ccf"] }
+				{
+					"RemoveEventConnection": [
+						"Lerp",
+						"ConstantVector1D_04_Value",
+						"feed07da16ca1ccf"
+					]
+				}
 			]
 		},
 		{
@@ -22,18 +28,63 @@
 									"type": "add",
 									"before": [],
 									"after": [
-										[{ "type": "SEntityTemplateReference", "value": "feed96051ef0a782" }, 0],
-										[{ "type": "SEntityTemplateReference", "value": "43f05476e0d46b7e" }, 0],
-										[{ "type": "SEntityTemplateReference", "value": "c73c8d9f5050d9c3" }, 0],
-										[{ "type": "SEntityTemplateReference", "value": "feed07da16ca1ccf" }, 0],
-										[{ "type": "SEntityTemplateReference", "value": "feed8f07586fbabb" }, 0],
-										[{ "type": "SEntityTemplateReference", "value": "feed29b6dcf2dcd4" }, 0]
+										[
+											{
+												"type": "SEntityTemplateReference",
+												"value": "feed96051ef0a782"
+											},
+											0
+										],
+										[
+											{
+												"type": "SEntityTemplateReference",
+												"value": "43f05476e0d46b7e"
+											},
+											0
+										],
+										[
+											{
+												"type": "SEntityTemplateReference",
+												"value": "c73c8d9f5050d9c3"
+											},
+											0
+										],
+										[
+											{
+												"type": "SEntityTemplateReference",
+												"value": "feed07da16ca1ccf"
+											},
+											0
+										],
+										[
+											{
+												"type": "SEntityTemplateReference",
+												"value": "feed8f07586fbabb"
+											},
+											0
+										],
+										[
+											{
+												"type": "SEntityTemplateReference",
+												"value": "feed29b6dcf2dcd4"
+											},
+											0
+										]
 									],
-									"item": { "type": "SEntityTemplateReference", "value": "feed317113ac8f1c" }
+									"item": {
+										"type": "SEntityTemplateReference",
+										"value": "feed317113ac8f1c"
+									}
 								},
 								{
 									"type": "remove",
-									"item": [{ "type": "SEntityTemplateReference", "value": "feed07da16ca1ccf" }, 0]
+									"item": [
+										{
+											"type": "SEntityTemplateReference",
+											"value": "feed07da16ca1ccf"
+										},
+										0
+									]
 								}
 							]
 						},

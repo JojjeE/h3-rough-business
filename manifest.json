@@ -4,11 +4,15 @@
 	"name": "The Rough Business Suit",
 	"description": "Black leather jacket outfit, for the stylish, rough and tumble assassin. Install it for Peacock or replace a casual suit of your choice.",
 	"authors": ["Jojje"],
-	"version": "1.4.1",
-	"frameworkVersion": "3.0.0-rc.6",
+	"version": "2.0.0",
+	"frameworkVersion": "3.0.5",
 	"url": "https://github.com/JojjeE/h3-rough-business",
-	"conditions": { "supportedGames": ["h3"] },
-	"data": { "contentFolders": ["base"] },
+	"conditions": {
+		"supportedGames": ["h3"]
+	},
+	"data": {
+		"contentFolders": ["base"]
+	},
 	"options": [
 		{
 			"id": "rb-install",
@@ -61,7 +65,9 @@
 							"00650E7276B62453": "UI_TOKEN_OUTFIT_HERO_ROUGH_BUSINESS_DESC",
 							"000F07B183063228": "UI_TOKEN_OUTFIT_HERO_ROUGH_BUSINESS_NAME"
 						},
-						"peacockPlugins": ["replace/addon_challenge/RoughBusinessSuit.plugin.js"]
+						"peacockPlugins": [
+							"replace/addon_challenge/RoughBusinessSuit.plugin.js"
+						]
 					}
 				},
 				{
@@ -69,7 +75,10 @@
 					"name": "Peacock Addon (Unlocked)",
 					"description": "Install the suit to your game as an addon without replacing existing suits. Unlocked from the start, you won't need to complete a challenge to use it. This will only work if you're playing with Peacock, or offline.",
 					"data": {
-						"contentFolders": ["replace/addon", "replace/addon_nochallenge"],
+						"contentFolders": [
+							"replace/addon",
+							"replace/addon_nochallenge"
+						],
 						"blobFolders": ["blobs/addon"],
 						"localisation": {
 							"UI_TOKEN_OUTFIT_HERO_ROUGH_BUSINESS_DESC": {
@@ -222,7 +231,9 @@
 							"name": "Unzipped",
 							"description": "Jacket unzipped.",
 							"image": "unzipped.jpg",
-							"data": { "contentFolders": ["variant/jacket/open"] }
+							"data": {
+								"contentFolders": ["variant/jacket/open"]
+							}
 						}
 					]
 				},

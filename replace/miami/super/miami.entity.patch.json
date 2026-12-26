@@ -8,14 +8,29 @@
 				{
 					"PatchPropertyValue": [
 						"m_eOutfitAICategory",
-						{ "Set": { "type": "EOutfitAICategory", "value": "OAC_47COLORADO" } },
+						{
+							"Set": {
+								"type": "EOutfitAICategory",
+								"value": "OAC_47COLORADO"
+							}
+						},
 						false
 					]
 				}
 			]
 		},
-		{ "PatchEntity": ["c9214357f940f39f", { "SetFactory": "0025A2F92318B750" }] },
-		{ "PatchEntity": ["c9214357f940f39f", { "SetBlueprint": "00C655A5738F16F1" }] }
+		{
+			"PatchEntity": [
+				"c9214357f940f39f",
+				{ "SetFactory": "0025A2F92318B750" }
+			]
+		},
+		{
+			"PatchEntity": [
+				"c9214357f940f39f",
+				{ "SetBlueprint": "00C655A5738F16F1" }
+			]
+		}
 	],
 	"patchVersion": 7
 }

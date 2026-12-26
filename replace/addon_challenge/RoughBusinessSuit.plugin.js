@@ -20,7 +20,8 @@ const challenges = [
 		IsPlayable: true,
 		IsLocked: false,
 		HideProgression: false,
-		CategoryName: "UI_MENU_PAGE_PROFILE_CHALLENGES_CATEGORY_SIGNATUREKILL",
+		CategoryName:
+			"UI_MENU_PAGE_PROFILE_CHALLENGES_CATEGORY_SIGNATUREKILL",
 		Icon: "challenge_category_assassination",
 		LocationId: "LOCATION_WET_RAT",
 		ParentLocationId: "LOCATION_PARENT_WET",
@@ -51,14 +52,20 @@ const challenges = [
 						{
 							Actions: {
 								$inc: "Count",
-								$pushunique: ["TargetKilled", "$Value.RepositoryId"]
+								$pushunique: [
+									"TargetKilled",
+									"$Value.RepositoryId"
+								]
 							},
 							Condition: {
 								$and: [
 									{
 										$any: {
 											"?": {
-												$eq: ["$.#", "$Value.RepositoryId"]
+												$eq: [
+													"$.#",
+													"$Value.RepositoryId"
+												]
 											},
 											in: [
 												"967abcf9-2672-4e81-8fef-211aaa366747",
@@ -67,13 +74,19 @@ const challenges = [
 										}
 									},
 									{
-										$eq: ["$Value.KillItemCategory", "fiberwire"]
+										$eq: [
+											"$Value.KillItemCategory",
+											"fiberwire"
+										]
 									},
 									{
 										$not: {
 											$any: {
 												"?": {
-													$eq: ["$.#", "$Value.RepositoryId"]
+													$eq: [
+														"$.#",
+														"$Value.RepositoryId"
+													]
 												},
 												in: "$.TargetKilled"
 											}
@@ -100,16 +113,35 @@ const challenges = [
 ]
 
 module.exports = function RoughBusinessSuit(controller) {
-	controller.hooks.onUserLogin.tap("Rough Business Suit", async (version, userId) => {
-		if (!controller.smf.modEnabledForUser(userId, `Jojje.RoughBusinessSuit@1.4.1`)) {
-			log(LogLevel.ERROR, "[Rough Business Suit] Mod currently not deployed, please deploy it in SMF.")
-			return
-		}
+	controller.hooks.onUserLogin.tap(
+		"Rough Business Suit",
+		async (version, userId) => {
+			if (
+				!controller.smf.modEnabledForUser(
+					userId,
+					`Jojje.RoughBusinessSuit@1.4.1`
+				)
+			) {
+				log(
+					LogLevel.ERROR,
+					"[Rough Business Suit] Mod currently not deployed, please deploy it in SMF."
+				)
+				return
+			}
 
-		for (const challenge of challenges) {
-			controller.challengeService.registerChallenge(challenge, "assassination", challenge.ParentLocationId, "h3")
-		}
+			for (const challenge of challenges) {
+				controller.challengeService.registerChallenge(
+					challenge,
+					"assassination",
+					challenge.ParentLocationId,
+					"h3"
+				)
+			}
 
-		log(LogLevel.INFO, "[Rough Business Suit] Ready. (Plugin Started)")
-	})
+			log(
+				LogLevel.INFO,
+				"[Rough Business Suit] Ready. (Plugin Started)"
+			)
+		}
+	)
 }
